@@ -1,0 +1,91 @@
+/* this styles the background of the whole page */
+body {
+  background-color: #1b1b2f;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* this is for the main chat box in the middle of the page */
+.chatbox {
+  max-width: 600px;
+  width: 90%;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 3px solid #ffca1a;
+  border-radius: 12px;
+}
+
+/* this is the title at the top */
+.chatbox h2 {
+  text-align: center;
+  color: #850303;
+  margin-top: 0;
+}
+
+/* this is the area where the messages show up */
+.messages {
+  height: 50vh;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* this bit adds some aesehteic and style to every message */
+.message {
+  padding: 10px 14px;
+  margin: 8px 0;
+  max-width: 75%;
+  border-radius: 15px;
+}
+
+/* user messages should show on the right in red */
+.message.user {
+  margin-left: auto;
+  background-color: #7a1f1f;
+  color: white;
+}
+
+/* and Houdini messages should go on the left in a cream colour */
+.message.houdini {
+  margin-right: auto;
+  background-color: #e8dcc8;
+  color: #222;
+}
+
+/* this is for the "Harry Houdini is typing..." text */
+.typing-indicator {
+  font-style: italic;
+  color: grey;
+}
+
+/* this puts the input box and send button side by side */
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+.input-row button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: white;
+  background-color: #7a1f1f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* this makes the button change its colour when the mouse is over it, adding a nice interactive feature */
+.input-row button:hover {
+  background-color: #a02a2a;
+}

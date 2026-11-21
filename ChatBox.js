@@ -1,11 +1,18 @@
 import { useState } from "react";
 
+
 function ChatBox() {
   // This remembers what the user is currently typing without clearing
   const [typedText, setTypedText] = useState("");
 
-  // This remebers every message that the user sent, creating a chat history
-  const [messages, setMessages] = useState([]);
+
+  // This remebers every message that the user and the chat has sent, creating a chat history
+  const [messages, setMessages] = useState([
+    { sender: "houdini", text: "Welcome! I am Harry Houdini. The world's greatest escapologist of all time! Ask me anything." },
+  ]);
+
+  // This shows if Houdini is "typing" a reply right now
+  const [isTyping, setIsTyping] = useState(false);
 
   // Runs every time the user types a letter
   function handleTyping(event) {
@@ -20,34 +27,42 @@ function ChatBox() {
     }
 
     // Adds the new message to the list of messages
-    setMessages([...messages, typedText]);
+    const userMessage = { sender: "user", text: typedText };
+    setMessages([...messages, userMessage]);
 
-    // This clears the typing box
+  // This clears the typing box
     setTypedText("");
-  }
+  
+  setIsTyping(true); // user response is being processed
 
-    const [isTyping, setIsTyping] = useState(false);
+  // Wait 1 second, then add Houdini's reply
+    setTimeout(function () {
+      // This creates a placeholder reply
+      const houdiniReply = {
+        sender: "houdini",
+        text: "Ah, an interesting question! Let me have a think...", // your response logic / API call
+      };
 
-    async function handleSend() {
-  setIsTyping(true);              // user response is being processed
-  try {
-    const reply = await getHoudiniReply(typedText); // your response logic / API call
-    setMessages(prev => [...prev, { sender: "houdini", text: reply }]);
-  } finally {
-    setIsTyping(false);          
-  }
-  setTypedText("");
- }
-    {isTyping & <p className="typing-indicator"> Harry Houdini is typing...</p>}
+      setMessages(function (oldMessages) {
+        return [...oldMessages, houdiniReply];
+      });
+      setIsTyping(false);
+    }, 1000);
+}
 
-  return (
+   return (
     <div>
       <h2>Chat with Houdini</h2>
 
       <div>
         {messages.map((message, index) => (
-          <p key={index}>{message}</p>
+          <p key={index}>
+            <strong>{message.sender === "user" ? "You" : "Houdini"}:</strong>{" "}
+            {message.text}
+          </p>
         ))}
+
+        {isTyping && <p className="typing-indicator"> Harry Houdini is typing...</p>}
       </div>
 
       <input    // This makes "Type your question..." appear in the textbox before anything is typed
@@ -57,7 +72,8 @@ function ChatBox() {
       />
       <button onClick={sendMessage}>Send</button>
     </div>
-  );
+ );
 }
 
 export default ChatBox;
+
