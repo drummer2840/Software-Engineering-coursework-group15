@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import "./ChatBox.css";
 
 
 function ChatBox() {
@@ -51,12 +52,12 @@ function ChatBox() {
 }
 
    return (
-    <div>
+    <div className="chatbox">
       <h2>Chat with Houdini</h2>
 
-      <div>
+      <div className="messages">
         {messages.map((message, index) => (
-          <p key={index}>
+          <p key={index} className={`message ${message.sender}`}>
             <strong>{message.sender === "user" ? "You" : "Houdini"}:</strong>{" "}
             {message.text}
           </p>
@@ -65,12 +66,14 @@ function ChatBox() {
         {isTyping && <p className="typing-indicator"> Harry Houdini is typing...</p>}
       </div>
 
-      <input    // This makes "Type your question..." appear in the textbox before anything is typed
-        value={typedText}
-        onChange={handleTyping}
-        placeholder="Type your question..."
-      />
-      <button onClick={sendMessage}>Send</button>
+      <div className="input-row">
+        <input    // This makes "Type your question..." appear in the textbox before anything is typed
+          value={typedText}
+          onChange={handleTyping}
+          placeholder="Type your question..."
+        />
+        <button onClick={sendMessage}>Send</button>
+      </div>
     </div>
  );
 }
