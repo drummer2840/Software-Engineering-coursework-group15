@@ -7,9 +7,9 @@ body {
 
 /* this is for the main chat box in the middle of the page */
 .chatbox {
-  max-width: 600px;
+  max-width: 700px;
   width: 90%;
-  margin: 30px auto;
+  margin: 40px auto;
   padding: 20px;
   background-color: #ffffff;
   border: 3px solid #ffca1a;
