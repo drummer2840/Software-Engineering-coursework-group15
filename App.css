@@ -48,11 +48,15 @@
   border-bottom: 3px solid #ffca1a;
 }
 
-/* this is for the title in the top left */
+/* this will put the title next to the houdinin picture */
 .site-title {
+  flex: 1;
+  text-align: left;
   color: #ffca1a;
   margin: 0;
   font-size: 24px;
+/* this should adds a gap between the picture and the title */
+  margin-left: 50px;
 }
 
 /* this is for the page links in the top right */
@@ -65,4 +69,17 @@
 /* this makes the links turn a gold collour whenever the mouse hovers over them */
 .nav-links a:hover {
   color: #ffca1a;
+}
+
+/* this should puts the houdinin picture and the title side by side */
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* this will size the houdini picture size with a gold border */
+.site-logo {
+  height: 60px;
+  border: 2px solid #ffca1a;
 }
