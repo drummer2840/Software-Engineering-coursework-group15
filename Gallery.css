@@ -1,0 +1,17 @@
+/* this is the main area for the gallery page */
+.gallery {
+  max-width: 900px;
+  width: 90%;
+  margin: 15vh auto 30px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 3px solid #ffca1a;
+  border-radius: 12px;
+}
+
+/* this is the for title at the top of the gallery page*/
+.gallery h2 {
+  text-align: center;
+  color: #850303;
+  margin-top: 0;
+}

@@ -59,11 +59,18 @@
   margin-left: 50px;
 }
 
-/* this is for the page links in the top right */
+/* this is for the page links*/
 .nav-links a {
-  color: white;
-  margin-left: 20px;
+  color: rgb(255, 251, 212);
+  margin-left: 30px;
   text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* this should move the links away from the right edge so they sit right of center */
+.nav-links {
+  margin-right: 300px;
 }
 
 /* this makes the links turn a gold collour whenever the mouse hovers over them */
