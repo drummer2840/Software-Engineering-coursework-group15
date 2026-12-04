@@ -1,0 +1,10 @@
+const keywords = {
+    greetings: ['hello', 'hi', 'hey', 'whats up', 'good morning', 'good afternoon', 'good evening'],
+    teach: ['teach me', 'show me', 'explain', 'how to', 'help me learn'],
+    insult: ['idiot', 'stupid', 'dumb', 'moron', 'imbecile', 'simpleton', 'fraud', 'amateur'],
+    general questions: ['tell me about yourself', 'what are you all about']
+    background: ['where are you from', 'what is your background', 'who are you', 'whats your story']
+
+};
+
+const responses = {
