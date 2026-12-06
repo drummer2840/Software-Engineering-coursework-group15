@@ -1,6 +1,10 @@
-/* this styles the background of the whole page */
+/* this styles the background of the whole page with a picture instead of a plain colour */
 body {
-  background-color: #1b1b2f;
+  background-color: #1b1b2f; /* this is to shows if the picture doesn't load */
+  background-size: cover; /* this stretches the picture to fill the entire screen */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* this should keep the picture still when you scroll */
   font-family: Arial, sans-serif;
   margin: 0;
 }
