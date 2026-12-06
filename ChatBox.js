@@ -129,7 +129,7 @@ function ChatBox() {
       </div>
     </div>
   );
-}
+
 
 export default ChatBox;
 
