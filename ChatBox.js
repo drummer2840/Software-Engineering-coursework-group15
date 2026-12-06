@@ -27,11 +27,57 @@ function ChatBox() {
   }
 
   // this Runs when the user clicks Send
-  function sendMessage() {
-    // If the box is empty, do nothing
-    if (typedText.trim() === "") {
-      return;
+  async function sendMessage() {
+  // If the box is empty, do nothing
+  if (typedText.trim() === "" || isTyping) {
+    return;
+  }
+
+  // Add the user's message to the chat
+  const userMessage = { sender: "user", text: typedText };
+  setMessages(oldMessages => [...oldMessages, userMessage]);
+
+  setTypedText("");
+  setIsTyping(true);
+
+  try {
+    // Send the user's message to the backend
+    const response = await fetch("http://localhost:3000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: typedText
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Backend request failed");
     }
+
+    // Receive Houdini's response from the backend
+    const data = await response.json();
+
+    const houdiniReply = {
+      sender: "houdini",
+      text: data.reply
+    };
+
+    setMessages(oldMessages => [...oldMessages, houdiniReply]);
+
+  } catch (error) {
+    console.error(error);
+
+    setMessages(oldMessages => [...oldMessages, {
+      sender: "houdini",
+      text: "Sorry, I couldn't connect to the server."
+    }]);
+
+  } finally {
+    setIsTyping(false);
+  }
+}
 
     // adds the new message to the list of messages
     const userMessage = { sender: "user", text: typedText };
