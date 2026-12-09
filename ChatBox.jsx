@@ -21,34 +21,61 @@ function ChatBox() {
   }
 
   // This Runs when the user clicks Send
-  function sendMessage() {
-    // If the box is empty, do nothing
-    if (typedText.trim() === "") {
-      return;
+ async function sendMessage() {
+    if (typedText.trim() === "" || isTyping) {
+        return;
     }
 
-    // Adds the new message to the list of messages
-    const userMessage = { sender: "user", text: typedText };
-    setMessages([...messages, userMessage]);
+    const userMessage = {
+        sender: "user",
+        text: typedText
+    };
 
-  // This clears the typing box
+    setMessages(oldMessages => [...oldMessages, userMessage]);
     setTypedText("");
-  
-  setIsTyping(true); // user response is being processed
+    setIsTyping(true);
 
-  // Wait 1 second, then add Houdini's reply
-    setTimeout(function () {
-      // This creates a placeholder reply
-      const houdiniReply = {
-        sender: "houdini",
-        text: "Ah, an interesting question! Let me have a think...", // your response logic / API call
-      };
+    try {
+        // Send the message to the backend
+        const response = await fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: typedText
+            })
+        });
 
-      setMessages(function (oldMessages) {
-        return [...oldMessages, houdiniReply];
-      });
-      setIsTyping(false);
-    }, 1000);
+        if (!response.ok) {
+            throw new Error("Backend request failed");
+        }
+
+        // Receive the backend's response
+        const data = await response.json();
+
+        const houdiniReply = {
+            sender: "houdini",
+            text: data.reply
+        };
+
+        setMessages(oldMessages => [...oldMessages, houdiniReply]);
+
+    } catch (error) {
+        console.error(error);
+
+        setMessages(oldMessages => [...oldMessages, {
+            sender: "houdini",
+            text: "Unable to connect to the backend."
+        }]);
+
+    } finally {
+        setIsTyping(false);
+    }
+
+
+    // Adds the new message to the list of messages
+
 }
 
    return (
