@@ -100,10 +100,4 @@ function getReply(message) {
     return getResponse(matchedCategory);
 }
 
-console.log(getReply('Hello, can you teach me a trick?'));
-console.log(getReply('You are an idiot!'));
-console.log(getReply('Tell me about yourself.'));
-console.log(getReply('Banana'));
-
-
 module.exports = { getReply };
