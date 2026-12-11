@@ -1,12 +1,26 @@
+let lastOutput = '';
 const keywords = {
-    greetings: ['hello', 'hi', 'hey', 'whats up', 'good morning', 'good afternoon', 'good evening'],
-    teach: ['teach me', 'show me', 'explain', 'how to', 'help me learn'],
-    insult: ['idiot', 'stupid', 'dumb', 'moron', 'imbecile', 'simpleton', 'fraud', 'amateur'],
-    generalQuestions: ['tell me about yourself', 'what are you all about'],
-    background: ['where are you from', 'what is your background', 'who are you', 'whats your story'],
+    greetings: ['hello', 'hi', 'hey', 'whats up', 'sup', 'hows it going', 'you alright',
+        'yo', 'how are things', 'how are you', 'hows your day', 'how is your day',
+        'nice to meet you', 'pleased to meet you', 'how do you do',
+        'its a pleasure to meet you', 'it is a pleasure to meet you',
+        'good morning', 'good afternoon', 'good evening'],
+    teach: ['teach', 'magic', 'trick', 'show', 'demonstrate', 'perform', 'reveal', 'explain', 'how to'],
+    insult: ['idiot', 'stupid', 'dumb', 'moron', 'imbecile', 'dunce', 'simpleton',
+        'halfwit', 'dimwit', 'buffoon', 'dullard', 'nincompoop', 'loser',
+        'pathetic', 'useless', 'worthless', 'trash', 'garbage', 'scum',
+        'coward', 'parasite', 'lowlife', 'creep', 'weirdo', 'melt', 'clown',
+        'muppet', 'amateur', 'fraud', 'fraud'],
+    generalQuestions: ['tell me about yourself', 'what are you all about', 'who', 'who are you', 'story', 'yourself'],
+    background: ['where are you from', 'what is your background',  'background', 'born',
+         'where did you grow up', 'where did you come from', 'where', 'origin', 'birthplace', 'hometown',
+          'ancestry', 'heritage', 'roots', 'upbringing', 'family background'],
     jobs: ['what do you do', 'job', 'work', 'ocupation', 'vocation'],
     hobbies: ['hobby', 'hobbies', 'pastime', 'interest', 'leisure'],
-    farewell: ['bye', 'goodbye', 'see you', 'see ya', 'catch you later', 'catch you in a bit', 'later', 'peace out', 'peace', 'im out', 'take it easy', 'speak soon', 'have a good one', 'cya', 'exit', 'quit', 'leave', 'goodnight', 'have a nice day', 'have a good evening', 'take care', 'all the best', 'until next time', 'farewell'],
+    farewell: ['bye', 'goodbye', 'see you', 'see ya', 'catch you later', 'catch you in a bit',
+         'later', 'peace out', 'peace', 'im out', 'take it easy', 'speak soon', 'have a good one',
+          'cya', 'exit', 'quit', 'leave', 'goodnight', 'have a nice day', 'have a good evening',
+           'take care', 'all the best', 'until next time', 'farewell'],
     repeat: ['repeat', 'say that again', 'one more time', "i dont understand", "what did you say"]
 
 };
@@ -20,7 +34,7 @@ const responses = {
     teach: [
         {text: 'So you want to know about some of my tricks, well I can teach you the basics but a great magician never reveals his tricks.', probability: 0.5},
         {text: 'Of course I can show you a trick! here is a handy one i saw on this new internet trick: https://www.youtube.com/watch?v=oroOsxox0uU', probability: 0.3},
-        {text: 'I will not reveal any of my secrets to someone not initiated in the magical arts.', probability: 0.2}
+        {text: 'Here is one trick I am profoundly proud of https://www.youtube.com/watch?v=E_HHFMSmHCQ&list=PLXxUjrHIym9cuH3Wcis7rp6FNAWaO4dVN&index=1', probability: 0.2}
     ],
     insult: [
         {text: 'How dare you speak to me like that!', probability: 0.4},
@@ -40,13 +54,11 @@ const responses = {
     ],
     jobs: [
         {text: 'I am the world\'s premier escape artist, illusionist, and stunt performer—and in my later years, a dedicated debunker of fraudulent spiritualists and mediums. My job is simple: to defy the impossible, break free from any lock, straitjacket, or prison cell man can devise, and expose fake magic wherever it hides.', probability: 0.5},
-        {text: 'I am a magician and escape artist, I have performed for many years and have been immortalized on the internet.', probability: 0.3},
-        {text: 'I am a master magician and escape artist, I have performed for many years and have been immortalized on the internet.', probability: 0.2}
+        {text: 'I am a master magician and escape artist, I have performed for many years and have been immortalized on the internet.', probability: 0.5}
     ],
     hobbies: [
         {text: 'Outside of locks and escapes, I am deeply passionate about early aviation—I was actually the first man to fly a powered aircraft in Australia. I also spend my time collecting rare books and theatrical memorabilia, studying the history of magic, and exposing fraudulent mediums who prey on grieving people.', probability: 0.5},
-        {text: 'I enjoy performing magic and escape artistry, I have been doing this for many years and have been immortalized on the internet.', probability: 0.3},
-        {text: 'I enjoy performing magic and escape artistry, I have been doing this for many years and have been immortalized on the internet.', probability: 0.2}
+        {text: 'I enjoy performing magic and escape artistry, I have been doing this for many years and have been immortalized on the internet.', probability: 0.5}
     ],
     farewell: [
         {text: 'Until next time—keep your eyes open and your locks tight.', probability: 0.5},
@@ -54,15 +66,18 @@ const responses = {
         {text: 'I must make my escape—until our paths cross again.', probability: 0.2}
     ],
     repeat: [
-        {text: 'I will repeat myself, but you should pay attention the first time.', probability: 0.5},
-        {text: 'I will repeat myself, but you should pay attention the first time.', probability: 0.3},
-        {text: 'I will repeat myself, but you should pay attention the first time.', probability: 0.2}
+        {text: 'I will repeat myself, but you should pay attention the first time.', probability: 1}
     ]
 };
 
 function getResponse(category) {
-    const replies = responses[category];
+    if (category === 'repeat') {
+        return lastOutput
+            ? `${responses.repeat[0].text} ${lastOutput}`
+            : 'I have not said anything yet, please speak!';
+    }
 
+    const replies = responses[category];
     if (!replies) {
         return 'I am not sure how to respond to that.';
     }   
@@ -78,7 +93,7 @@ function getResponse(category) {
 
     }
 
-function getReply(message) {
+function getCategory(message) {
     const cleanedMessage = message.toLowerCase()
         .replace(/['']/g, '')
         .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, '')
@@ -96,8 +111,18 @@ function getReply(message) {
             }
         }   
     }
-    console.log("Matched category:", matchedCategory);    
-    return getResponse(matchedCategory);
+    return matchedCategory;
+}
+
+function getReply(message) {
+    const category = getCategory(message);
+    const reply = getResponse(category);
+
+    if (category !== 'repeat') {
+        lastOutput = reply;
+    }
+
+    return reply;
 }
 
 module.exports = { getReply };
