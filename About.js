@@ -16,15 +16,15 @@ const timeline = [
 
 // this is the list of sources for the bottom of the page
 const sources = [
-  { name: "Harry Ransom Center", link: "#" },
-  { name: "Library of Congress", link: "#" },
-  { name: "PBS American Experience", link: "#" },
-  { name: "Daily Illustrated Mirror, 1904", link: "#" },
-  { name: "American National Biography", link: "#" },
-  { name: "HistoryLink", link: "#" },
-  { name: "The Billboard, 1921", link: "#" },
-  { name: "Museums Victoria", link: "#" },
-  { name: "Houdini's 1924 book", link: "#" },
+  { name: "Harry Ransom Center", link: "https://research.hrc.utexas.edu/fasearch/findingAid.cfm?eadid=01275" },
+  { name: "Library of Congress", link: "https://loc.gov/loc/lcib/970224/houdini.html" },
+  { name: "PBS American Experience", link: "https://www.pbs.org/wgbh/americanexperience/features/houdini-timeline/" },
+  { name: "Daily Illustrated Mirror, 1904", link: "https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Adventurous_life_of_a_versatile_artist-_Houdini_%28IA_adventurouslifeo00houdrich%29.pdf#page=22" },
+  { name: "American National Biography", link: "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570419320?redirectedFrom=fulltext" },
+  { name: "HistoryLink", link: "https://www.historylink.org/file/10166" },
+  { name: "The Billboard, 1921", link: "https://upload.wikimedia.org/wikipedia/commons/7/76/The_Billboard_1921-12-17-_Vol_33_Iss_51_%28IA_sim_billboard_1921-12-17_33_51%29.pdf#page=10" },
+  { name: "Museums Victoria", link: "https://collections.museumsvictoria.com.au/articles/3706" },
+  { name: "Houdini's 1924 book", link: "https://www.gutenberg.org/files/66451/66451-h/66451-h.htm" },
 ];
 
 function About() {
@@ -46,12 +46,12 @@ function About() {
             As a teenager he took up magic in New York. In Metamorphosis, he and his wife Bess
             appeared to swap places in a locked trunk. Their poster promised a three-second switch.
           </p>
-          <a href="#">See Harry and Bess's poster</a>
+          <a href="https://www.wildabouthoudini.com/p/metamorphosis.html">See more about Harry and Bess's Metamorphosis...</a>
         </div>
 
         <h3>Harry at a glance</h3>
         <p>
-          <a href="#">$25,000 for nine weeks</a> - his 1921 vaudeville booking.
+          <a href="https://upload.wikimedia.org/wikipedia/commons/7/76/The_Billboard_1921-12-17-_Vol_33_Iss_51_%28IA_sim_billboard_1921-12-17_33_51%29.pdf#page=10">$25,000 for nine weeks</a> - his 1921 vaudeville booking.
         </p>
 
         {/* this should make the offstage and onstage boxes side by side */}
@@ -84,7 +84,7 @@ function About() {
             The paper timed his escape at 70 minutes. When Houdini emerged holding the cuffs, the men
             judging the challenge carried him around the arena on their shoulders.
           </p>
-          <a href="#">Read the 1904 newspaper account</a>
+          <a href="https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Adventurous_life_of_a_versatile_artist-_Houdini_%28IA_adventurouslifeo00houdrich%29.pdf#page=22">Read the 1904 newspaper account</a>
         </div>
       </div>
 

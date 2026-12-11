@@ -9,7 +9,9 @@ const pictures = [
   { file: "chained.jpg"},
   { file: "trapped.jpg"},
   { file: "tied.jpg"},
-  { file: "water.jpg"}, 
+  { file: "water.jpg"},
+  { file: "harry and bess poster.jpg"},
+  { file: "houdinielephant.jpg"},
 ];
 
 function Gallery() {
