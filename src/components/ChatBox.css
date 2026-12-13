@@ -93,3 +93,10 @@ body {
 .input-row button:hover {
   background-color: #a02a2a;
 }
+.input-row input {
+  min-width: 0;
+}
+
+.message {
+  overflow-wrap: anywhere;
+}

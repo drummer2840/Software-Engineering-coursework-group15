@@ -1,16 +1,42 @@
 # Houdini Chat
 
-## Run locally
+The frontend uses Create React App. Run the Express backend from the
+`Backend` branch in a separate checkout so both branches are available at once.
 
-1. Install Node.js 20.19+ (or 22.12+) from [nodejs.org](https://nodejs.org/).
-2. Open a terminal in this project folder.
-3. Install dependencies and start the development server:
+## Backend
 
-   ```sh
-   npm install
-   npm run dev
-   ```
+Open a terminal in the backend checkout and run:
 
-4. Open the local URL printed by Vite (usually `http://localhost:5173`).
+```sh
+cd "backend development"
+npm install --no-save express cors
+node server.js
+```
 
-Press `Ctrl+C` in the terminal to stop the server.
+Express listens on port 3000.
+
+## Frontend
+
+Open a second terminal in the `Frontend` checkout and run:
+
+```sh
+npm ci
+npm start
+```
+
+Open http://localhost:3001. Send a question, then use the header links to
+open About and Gallery. To connect to a different backend, set
+`REACT_APP_BACKEND_URL` in `.env.development.local` and restart the frontend.
+
+Run `npm test -- --watchAll=false` to check the chat screen and navigation
+links. Run `npm run build` to create the production files.
+
+## Gallery photos
+
+The branch includes the curtain and stamp. Copy the original gallery JPGs
+into `public/gallery/` using these filenames:
+
+`showposter.jpg`, `upsidedown.jpg`, `cuffs.jpg`, `portrait.jpg`,
+`chained.jpg`, `trapped.jpg`, `tied.jpg`, and `water.jpg`.
+
+The gallery shows the stamp and any of those files that are available.

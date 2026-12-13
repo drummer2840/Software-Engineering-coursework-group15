@@ -1,0 +1,45 @@
+* {
+  box-sizing: border-box;
+}
+
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #1b1b2f center / cover no-repeat;
+}
+
+.site-header {
+  padding: 16px;
+  background: #350909;
+  color: #fff;
+  border-bottom: 3px solid #ffca1a;
+}
+
+.site-brand,
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-logo {
+  width: 64px;
+  height: auto;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.9rem);
+  text-align: center;
+}
+
+.nav-links {
+  margin-top: 12px;
+}
+
+.nav-links a {
+  color: #fff;
+}
